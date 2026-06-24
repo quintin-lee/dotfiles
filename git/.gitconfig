@@ -59,3 +59,13 @@
         template = ~/.gitmessage.txt
 [core]
         excludesfile = ~/.gitignore
+	editor = nvim
+[user]
+	email = liqimin@cestc.cn
+	name = liqm
+[http "https://code.cestc.cn/"]
+	sslVerify = false
+[url "git@code.cestc.cn:"]
+	insteadOf = https://code.cestc.cn/
+[http]
+	sslVerify = false

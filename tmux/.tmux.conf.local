@@ -331,6 +331,10 @@ tmux_conf_copy_to_os_clipboard=false
 # -- user customizations -------------------------------------------------------
 # this is the place to override or undo settings
 
+# allow Kitty graphics protocol passthrough (for image.nvim)
+set -g allow-passthrough on
+set -g visual-activity off
+
 # increase history size
 #set -g history-limit 10000
 
