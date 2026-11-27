@@ -12,6 +12,9 @@
 set-environment -g XDG_STATE_HOME "$HOME/.local/state"
 set-environment -g XDG_CACHE_HOME "$HOME/.cache"
 
+set -g extended-keys on
+set -g extended-keys-format csi-u
+
 # if you're running tmux within iTerm2
 #   - and tmux is 1.9 or 1.9a
 #   - and iTerm2 is configured to let option key act as +Esc
@@ -413,3 +416,23 @@ tmux_conf_update_plugins_on_reload=true
 #
 # "$@"
 # # /!\ do not remove the previous line
+
+# ==========================================
+# Pane Focus - Slate Blue
+# ==========================================
+
+# 非活动 Pane：保留原始背景
+set -g window-style 'default'
+
+# 当前 Pane：低饱和度蓝灰色
+set -g window-active-style 'bg=#222936'
+
+# 边框
+set -g pane-border-style 'fg=#454D5B'
+set -g pane-active-border-style 'fg=#A5BFFF,bold'
+
+# Pane 标题
+set -g pane-border-status top
+
+set -g pane-border-format \
+  '#{?pane_active,#[fg=#A5BFFF,bold] ● ACTIVE ,#[fg=#707C8E]   }#[default] #{pane_current_command}'
