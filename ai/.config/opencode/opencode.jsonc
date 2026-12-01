@@ -2,18 +2,167 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "anthropic/claude-sonnet-4-5",
   "small_model": "anthropic/claude-haiku-4-5",
+  "plugin": [
+    "oh-my-openagent@latest",
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    "@tarquinen/opencode-dcp@latest",
+    "@rolled-potatoes/opencode-mermaid",
+    "opencode-worktree",
+    "opencode-pty",
+  ],
+  "mcp": {
+    "codegraph": {
+      "type": "local",
+      "command": ["codegraph", "serve", "--mcp"],
+      "enabled": true,
+    },
+  
+    "openviking": {
+      "type": "local",
+      // 本机代理路径, 其他机器需按实际路径调整或注释掉此 mcp
+      "command": [
+        "node",
+        "/home/quintin/.config/opencode/plugins/openviking/servers/mcp-proxy.mjs"
+      ],
+      "enabled": true,
+      "timeout": 15000
+    }
+  },
   "provider": {
     "anthropic": {
       "options": {
         "baseURL": "http://quintin.icu:3000/gemini-cli-oauth/v1"
       }
-    }
+    },
+    "nvidia": {
+      "name": "NVIDIA Build(own)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "{env:NVIDIA_API_KEY}",
+      },
+      "models": {
+        "z-ai/glm-5.2": {
+          "name": "GLM-5.2",
+          "limit": {
+            "context": 1000000,
+            "output": 16384,
+          },
+        },
+      },
+    },
+    "huggingface": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Hugging Face",
+      "options": {
+        "baseURL": "https://api-inference.huggingface.co/v1",
+        "apiKey": "{env:HF_TOKEN}",
+      },
+      "models": {
+        "deepseek-ai/DeepSeek-V4-Flash:novita": {
+          "name": "deepseek-ai/DeepSeek-V4-Flash:novita",
+        },
+        "moonshotai/Kimi-K3:together": {
+          "name": "moonshotai/Kimi-K3:together",
+        },
+        "zai-org/GLM-5.2:novita": {
+          "name": "zai-org/GLM-5.2:novita",
+        },
+      },
+    },
+    "Agnes-AI": {
+      "models": {
+        "agnes-2.5-pro-alpha": {
+          "name": "agnes-2.5-pro-alpha",
+        },
+        "agnes-2.5-flash": {
+          "name": "agnes-2.5-flash",
+        },
+        "agnes-3.0-flash": {
+          "name": "agnes-3.0-flash",
+        },
+        "agnes-1.5-flash": {
+          "name": "agnes-1.5-flash",
+        },
+        "agnes-image-2.0-flash": {
+          "name": "agnes-image-2.0-flash",
+        },
+        "agnes-video-v2.0": {
+          "name": "agnes-video-v2.0",
+        },
+      },
+      "name": "Agnes-AI (remote)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "apiKey": "{env:AGNES_API_KEY}",
+        "baseURL": "https://apihub.agnes-ai.com/v1",
+      },
+    },
+    "oneapi": {
+      "models": {
+        "deepseek-ai/deepseek-v4-pro": {
+          "name": "deepseek-ai/deepseek-v4-pro",
+        },
+        "deepseek-ai/DeepSeek-V4-Pro:novita": {
+          "name": "deepseek-ai/DeepSeek-V4-Pro:novita",
+        },
+        "deepseek-ai/DeepSeek-V4-Flash:novita": {
+          "name": "deepseek-ai/DeepSeek-V4-Flash:novita",
+        },
+        "deepseek-ai/deepseek-v4-flash": {
+          "name": "deepseek-ai/deepseek-v4-flash",
+        },
+        "moonshotai/kimi-k2.6": {
+          "name": "moonshotai/kimi-k2.6",
+        },
+        "google/gemma-4-31b-it": {
+          "name": "google/gemma-4-31b-it",
+        },
+        "z-ai/glm-5.2": {
+          "name": "z-ai/glm-5.2",
+        },
+      },
+      "name": "oneapi (remote)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "apiKey": "{env:ONEAPI_KEY}",
+        "baseURL": "https://oneapi.quintin.top/v1",
+      },
+    },
+    "newapi": {
+      "models": {
+        "deepseek-ai/DeepSeek-V4-Pro:novita": {
+          "name": "deepseek-ai/DeepSeek-V4-Pro:novita",
+        },
+        "agnes-2.5-flash": {
+          "name": "agnes-2.5-flash",
+        },
+        "agnes-2.5-pro": {
+          "name": "agnes-2.5-pro",
+        },
+        "minimaxai/minimax-m3": {
+          "name": "minimaxai/minimax-m3",
+        },
+      },
+      "name": "newapi (remote)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "apiKey": "{env:NEWAPI_KEY}",
+        "baseURL": "https://newapi.quintin.top/v1",
+      },
+    },
+    "ceai": {
+      "models": {
+        "model": {
+          "name": "deepseek-v4-flash",
+        },
+      },
+      "name": "ceai (remote)",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "apiKey": "xxxxx",
+        "baseURL": "http://10.252.216.22:37755/deepseek-v4-flash/v1",
+      },
+    },
   },
-  "mcp": {
-    "codegraph": {
-      "enabled": true,
-      "type": "local",
-      "command": ["codegraph", "serve", "--mcp"]
-    }
-  }
 }
