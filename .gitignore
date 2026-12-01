@@ -23,6 +23,7 @@ sway/.config/sway/generated_background.svg
 # fcitx5 运行期文件
 fcitx5/.config/fcitx5/conf/cached_layouts
 fcitx5/.config/fcitx5/conf/*_[A-Za-z0-9]*
+fcitx5/.config/fcitx5/*_[A-Za-z0-9]*
 
 # AI 凭据 (本机私密，绝不入库)
 zsh/.config/zsh/ai-secrets.sh
