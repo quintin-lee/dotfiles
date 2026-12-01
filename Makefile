@@ -258,11 +258,18 @@ ai-init:
 	else \
 		echo "[=] ~/.claude/settings.json 已存在"; \
 	fi
+	@if [ ! -f ~/.config/zsh/local.sh ]; then \
+		cp zsh/.config/zsh/local.sh.example ~/.config/zsh/local.sh; \
+		echo "[+] 已生成 ~/.config/zsh/local.sh (从模板)"; \
+	else \
+		echo "[=] ~/.config/zsh/local.sh 已存在"; \
+	fi
 	@echo ""
 	@echo "下一步:"
 	@echo "  1. 编辑 ~/.config/zsh/ai-secrets.sh 填入真实 API key"
-	@echo "  2. 重新加载: source ~/.config/zsh/xdg.sh"
-	@echo "  3. 测试: env | grep -E 'ANTHROPIC|OPENAI|GEMINI'"
+	@echo "  2. 按需编辑 ~/.config/zsh/local.sh (本机 PATH/代理)"
+	@echo "  3. 重新加载: source ~/.config/zsh/xdg.sh"
+	@echo "  4. 测试: env | grep -E 'ANTHROPIC|OPENAI|GEMINI'"
 
 ## 安装 AI skills
 skills:

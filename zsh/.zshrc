@@ -127,12 +127,14 @@ unset http_proxy https_proxy
 
 #alias git='env http_proxy=http://127.0.0.1:38457 https_proxy=http://127.0.0.1:38457  git'
 alias curl='env http_proxy=http://127.0.0.1:38457 https_proxy=http://127.0.0.1:38457  curl'
-PATH=/home/liqm/.local/ssh-manager:$PATH
-export PATH
 
 # input method
 export INPUT_METHOD=fcitx5
 export GTK_IM_MODULE=fcitx5
 export QT_IM_MODULE=fcitx5
 export XMODIFIERS=@im=fcitx5
+
+# 本机特有设置（PATH、代理别名等）不入 git / 不被 stow 链接
+# 初始化: cp zsh/.config/zsh/local.sh.example ~/.config/zsh/local.sh
+[ -f "$HOME/.config/zsh/local.sh" ] && source "$HOME/.config/zsh/local.sh"
 

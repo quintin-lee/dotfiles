@@ -1,0 +1,19 @@
+# ~/.config/zsh/local.sh.example — 本机特有 zsh 设置模板
+# 使用方法：
+#   cp zsh/.config/zsh/local.sh.example ~/.config/zsh/local.sh
+#   chmod 600 ~/.config/zsh/local.sh
+# 或执行：make ai-init
+#
+# 此文件被 .gitignore / .stow-local-ignore 排除，只存在于目标目录，绝不提交。
+# .zshrc 末尾会 source 它，因此可覆盖仓库中的任何设置。
+
+# ==== PATH 追加（本机特有）====
+# 旧机器示例：/home/liqm/.local/ssh-manager
+# export PATH="$HOME/.local/ssh-manager:$PATH"
+
+# ==== 本机代理（按需取消注释）====
+# export http_proxy=http://127.0.0.1:38457
+# export https_proxy=http://127.0.0.1:38457
+
+# ==== 其他本机 alias / 环境变量 ====
+# alias ll='ls -la'
