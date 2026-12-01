@@ -6,10 +6,9 @@
     hide-status = 1
     hide-dirty = 1
 
-# ==== 用户身份（由 ~/.gitconfig.local 覆盖）====
-[user]
-    email = liqimin@cestc.cn
-    name = liqm
+# ==== 用户身份（本机特有，不入库）====
+# 由 ~/.gitconfig.local 提供，模板见 git/.gitconfig.local.example
+# cp git/.gitconfig.local.example ~/.gitconfig.local && chmod 600 ~/.gitconfig.local
 
 # ==== 核心行为 ====
 [core]
