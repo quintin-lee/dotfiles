@@ -73,9 +73,9 @@
     autostash = true
 
 # ==== 安全 ====
-# 不信任所有目录（仅信明确加入的）；如需信任某目录可用 git config --global --add safe.directory /path
-[safe]
-    directory = ~/.gitconfig.local
+# 如需信任非自己所有的仓库目录，在 ~/.gitconfig.local 中追加 (见模板):
+# [safe]
+#     directory = /path/to/your/repo
 
 # HTTPS 代理（仅 github，按需启用）
 [http "https://github.com"]
