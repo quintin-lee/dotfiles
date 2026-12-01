@@ -181,7 +181,7 @@ verify:
 		echo "[+] 所有符号链接健康"; \
 	elif [ "$$broken" -eq 0 ]; then \
 		echo "[!] $$nonlink 个非符号链接 (需 make restow-fresh)"; \
-	elif [ -z "$(TARGET)/.config" ] || [ ! -d "$(TARGET)/.config" ]; then \
+	elif [ ! -d "$(TARGET)/.config" ]; then \
 		echo "[i] CI 环境无家目录配置，跳过 ($$broken 个缺失是预期的)"; \
 	else \
 		echo "[-] $$broken 个缺失/悬空 (运行 make restow-fresh)"; \
