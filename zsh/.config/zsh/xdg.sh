@@ -30,3 +30,5 @@ _mkdir_xdg "$FCITX5_CACHE_DIR"
 export RANGER_DATA_DIR="$XDG_DATA_HOME/ranger"
 export RANGER_STATE_DIR="$XDG_STATE_HOME/ranger"
 _mkdir_xdg "$RANGER_STATE_DIR"
+# AI 服务凭据 (本机私有, 不入库; 模板 zsh/.config/zsh/ai-secrets.sh.example)
+[ -f "$HOME/.config/zsh/ai-secrets.sh" ] && source "$HOME/.config/zsh/ai-secrets.sh"
