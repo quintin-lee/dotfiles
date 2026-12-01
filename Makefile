@@ -103,8 +103,9 @@ stow-im:
 stow-tool:
 	$(call stow-group,stow-tool,$(TOOL_PKGS))
 
+## ai 用 --no-folding: 逐文件链接, 避免把 ~/.config/opencode 等运行期目录折叠成目录链接而隐藏工具运行期数据
 stow-ai:
-	$(call stow-group,stow-ai,$(AI_PKGS))
+	@stow --dotfiles --no-folding -d $(STOW_DIR) -t $(TARGET) -S ai 2>/dev/null || echo "  (跳过,可能已链接)";
 
 ## 移除符号链接
 unstow:
@@ -149,7 +150,7 @@ check:
 		stow --dotfiles -n -v -d $(STOW_DIR) -t $(TARGET) -S $$p 2>&1; \
 	done
 
-## 验证符号链接完整性
+## 验证符号链接完整性 (识别 stow 目录折叠与 .stow-local-ignore)
 verify:
 	@out=$$(mktemp); \
 	for p in $(PACKAGES); do \
@@ -162,12 +163,28 @@ verify:
 				*/dot-*) f=$$(echo "$$f" | sed 's|/dot-|/.|g') ;; \
 			esac; \
 			target="$(TARGET)/$${f#./}"; \
-			if [ ! -e "$$target" ]; then \
+			# 跳过 .stow-local-ignore 排除的文件 (stow 不管理它们) \
+			skip=0; \
+			if [ -f "$(STOW_DIR)/$$p/.stow-local-ignore" ]; then \
+				while IFS= read -r pat; do \
+					[ -n "$$pat" ] || continue; \
+					if [[ "$$(basename "$$f")" =~ $$pat ]]; then skip=1; break; fi; \
+				done < "$(STOW_DIR)/$$p/.stow-local-ignore"; \
+			fi; \
+			[ "$$skip" -eq 1 ] && continue; \
+			if [ ! -e "$$target" ] && [ ! -L "$$target" ]; then \
 				echo "  缺失: $$target" >> $$out; \
 			elif [ -L "$$target" ] && [ ! -e "$$target" ]; then \
 				echo "  悬空: $$target -> $$(readlink $$target)" >> $$out; \
 			elif [ ! -L "$$target" ]; then \
-				echo "  非符号链接: $$target" >> $$out; \
+				# stow 目录折叠 (祖先目录为符号链接) 内的真实文件是正常形态 \
+				d=$$(dirname "$$target"); folded=0; \
+				while [ -n "$$d" ] && [ "$$d" != "/" ]; do \
+					if [ -L "$$d" ]; then folded=1; break; fi; \
+					case "$$d" in "$(STOW_DIR)"/*) break ;; esac; \
+					d=$$(dirname "$$d"); \
+				done; \
+				[ "$$folded" -eq 1 ] || echo "  非符号链接: $$target" >> $$out; \
 			fi; \
 		done < $$tmp; \
 		rm -f $$tmp; \
@@ -179,12 +196,8 @@ verify:
 	rm -f $$out; \
 	if [ "$$broken" -eq 0 ] && [ "$$nonlink" -eq 0 ]; then \
 		echo "[+] 所有符号链接健康"; \
-	elif [ "$$broken" -eq 0 ]; then \
-		echo "[!] $$nonlink 个非符号链接 (需 make restow-fresh)"; \
-	elif [ ! -d "$(TARGET)/.config" ]; then \
-		echo "[i] CI 环境无家目录配置，跳过 ($$broken 个缺失是预期的)"; \
 	else \
-		echo "[-] $$broken 个缺失/悬空 (运行 make restow-fresh)"; \
+		echo "[-] $$broken 个缺失/悬空, $$nonlink 个非符号链接 (运行 make restow-fresh)"; \
 		exit 1; \
 	fi
 
