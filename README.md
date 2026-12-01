@@ -252,4 +252,7 @@ pacman -Rsu $(comm -23 <(pacman -Qq | sort) <(sort pkglist.txt))
 
 - **git** - 分布式版本控制系统
 - **meld** - 图形化差异比较和合并工具
+- **delta** - 语法高亮 diff 分页器（由 `core.pager = delta` 调用；**未安装时所有走 pager 的 git 命令会报错** `cannot run delta`，需先安装：`sudo pacman -S delta`）
+- **gh** - GitHub CLI（仅用于 `credential helper` 提供 GitHub 凭据，可选）
+- **git-lfs** - 仅当使用 LFS 仓库时需要；全局配置中 `filter.lfs` 段为 `required = false`，未安装也不报错（`pacman -S git-lfs`）
 - **ghproxy.com** - GitHub 访问加速服务 (配置中使用)
