@@ -5,6 +5,12 @@
 *~
 .DS_Store
 
+# 本机私密 Git 配置（不纳入版本管理）
+.gitconfig.local
+
+# Neovim submodule（外部仓库，不入库）
+nvim/
+
 # Python 字节码
 __pycache__/
 *.pyc

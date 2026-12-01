@@ -1,71 +1,152 @@
 [include]
     path = ~/.gitconfig.local
 
+# oh-my-zsh git 插件：隐藏状态/脏标记（加速大仓库提示）
 [oh-my-zsh]
-        hide-status = 1
-        hide-dirty = 1
-[alias]
-    co = checkout
-    ci = commit
-    st = status --branch --short
-    ls = log --all --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ci) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+    hide-status = 1
+    hide-dirty = 1
 
-    # ---- 基础与状态增强 ----
+# ==== 用户身份（由 ~/.gitconfig.local 覆盖）====
+[user]
+    email = liqimin@cestc.cn
+    name = liqm
+
+# ==== 核心行为 ====
+[core]
+    editor = nvim
+    excludesfile = ~/.gitignore
+    autocrlf = input
+    safecrlf = warn
+    pager = delta
+
+# 默认分支名
+[init]
+    defaultBranch = main
+
+# pull 默认 rebase，避免合并提交
+[pull]
+    rebase = true
+    ff = only
+
+# merge 默认 fast-forward
+[merge]
+    ff = true
+    tool = meld
+    conflictstyle = diff3
+
+[mergetool]
+    prompt = false
+
+[mergetool "meld"]
+    cmd = meld "$LOCAL" "$MERGED" "$REMOTE" --output "$MERGED"
+
+# diff 工具
+[diff]
+    tool = meld
+    algorithm = histogram
+
+[difftool]
+    prompt = false
+
+[difftool "meld"]
+    cmd = meld "$LOCAL" "$REMOTE"
+
+# 提交模板
+[commit]
+    template = ~/.gitmessage.txt
+
+# tag 按版本号排序
+[tag]
+    sort = version:refname
+
+# 减少烦人的提示
+[advice]
+    detachedHead = false
+    implicitIdentity = false
+    pushNonFastForward = false
+    pushUpdateRejected = false
+    statusHints = false
+    commitBeforeMerge = false
+    amWorkDir = false
+
+# rebase 自动暂存未提交改动
+[rebase]
+    autostash = true
+
+# ==== 安全 ====
+# 不信任所有目录（仅信明确加入的）；如需信任某目录可用 git config --global --add safe.directory /path
+[safe]
+    directory = ~/.gitconfig.local
+
+# HTTPS 代理（仅 github，按需启用）
+[http "https://github.com"]
+    proxy = http://127.0.0.1:8118
+
+# 内部 GitLab 使用 SSH 而非 HTTPS（避免 sslVerify=false）
+[url "git@code.cestc.cn:"]
+    insteadOf = https://code.cestc.cn/
+
+# GitHub 使用 SSH（如需走 HTTPS 代理，请在 ~/.gitconfig.local 中覆盖）
+[url "git@github.com:"]
+    insteadOf = https://github.com/
+
+# 凭据（由 ~/.gitconfig.local 覆盖，默认使用 gh CLI 或 cache）
+[credential "https://github.com"]
+    helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+    helper = !/usr/bin/gh auth git-credential
+
+# ==== 别名 ====
+[alias]
+    # ---- 基础状态/历史 ----
+    st = status --branch --short
+    ci = commit
+    co = checkout
     cb = checkout -b
     br = branch --sort=-committerdate
-    ds = diff --stat
-    dc = diff --cached
+    brd = branch -d
+    brDel = branch -D
+
+    # ---- 日志（美化）----
+    lg = log --all --graph --oneline --decorate --date=relative
+    lol = log --graph --decorate --pretty=format:'%C(yellow)%h%Creset %Cgreen(%ar)%Creset %s %C(bold blue)<%an>%Creset%C(auto)%d%Creset'
+    ls = log --all --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%ci) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
     last = log -1 HEAD --stat -p
 
-    # ---- 快捷提交与修正 ----
-    ca = commit --amend                 # 允许修改最后一次 commit message
-    amend = commit --amend --no-edit    # 静默把当前改动并入上一次 commit
-    uncommit = reset --soft HEAD~1      # 撤销 commit，保留代码
+    # ---- 暂存/提交/修正 ----
+    ca = commit --amend
+    amend = commit --amend --no-edit
+    uncommit = reset --soft HEAD~1
+    undo = reset --soft HEAD~1
 
     # ---- 远端同步 ----
     ph = push origin HEAD
     pl = pull --rebase origin
+    prune = fetch --prune
+    sync = !"git fetch -p && git pull --rebase && git push"
 
-    # ---- 暂存管理 ----
+    # ---- 暂存栈 ----
     ss = stash -u
     sl = stash list
     sa = stash apply
+    sp = stash pop
+    sd = stash drop
 
-    # ---- 快捷清理 ----
+    # ---- 快速差异 ----
+    ds = diff --stat
+    dc = diff --cached
+    dw = diff --word-diff
+
+    # ---- 快速清理（慎用）----
     discard = !git reset --hard HEAD && git clean -fd
     bcp = !"git fetch -p && git branch -vv | awk '/: gone]/ {print $1}' | xargs -r git branch -d"
+
+    # ---- 查看别名 ----
+    aliases = !"git config --get-regexp '^alias\\.' | sed 's/^alias\\.//' | sort"
+
+# ==== LFS（如有需要）====
 [filter "lfs"]
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
-	required = true
-[init]
-	defaultBranch = master
-[pull]
-        rebase = true
-[diff]
-    tool = meld
-[difftool]
-    prompt = false
-[difftool "meld"]
-    cmd = meld "$LOCAL" "$REMOTE"
-[merge]
-    tool = meld
-[mergetool "meld"]
-    # Choose one of these 2 lines
-    cmd = meld "$LOCAL" "$MERGED" "$REMOTE" --output "$MERGED"
-    #cmd = meld "$LOCAL" "$BASE" "$REMOTE" --output "$MERGED"
-[commit]
-        template = ~/.gitmessage.txt
-[core]
-        excludesfile = ~/.gitignore
-	editor = nvim
-[user]
-	email = liqimin@cestc.cn
-	name = liqm
-[http "https://code.cestc.cn/"]
-	sslVerify = false
-[url "git@code.cestc.cn:"]
-	insteadOf = https://code.cestc.cn/
-[http]
-	sslVerify = false
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = false
