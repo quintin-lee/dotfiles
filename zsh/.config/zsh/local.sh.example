@@ -14,6 +14,7 @@
 # ==== 本机代理（按需取消注释）====
 # export http_proxy=http://127.0.0.1:38457
 # export https_proxy=http://127.0.0.1:38457
+# alias curl='env http_proxy=http://127.0.0.1:38457 https_proxy=http://127.0.0.1:38457 curl'
 
 # ==== 其他本机 alias / 环境变量 ====
 # alias ll='ls -la'

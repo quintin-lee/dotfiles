@@ -120,13 +120,8 @@ fi
 alias tmux="tmux -2"
 alias vimdiff="vi -d"
 
-# github proxy
-#export http_proxy=http://127.0.0.1:38457
-#export https_proxy=http://127.0.0.1:38457
+# 清除继承的代理环境变量 (本机代理/别名见 ~/.config/zsh/local.sh)
 unset http_proxy https_proxy
-
-#alias git='env http_proxy=http://127.0.0.1:38457 https_proxy=http://127.0.0.1:38457  git'
-alias curl='env http_proxy=http://127.0.0.1:38457 https_proxy=http://127.0.0.1:38457  curl'
 
 # input method
 export INPUT_METHOD=fcitx5
