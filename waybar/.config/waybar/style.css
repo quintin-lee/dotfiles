@@ -1,17 +1,9 @@
 /*
- * 统一色板（Tokyo Night 风格）—— 改颜色只动这里，再同步到下方各选择器
- *   区块底        rgba(43, 48, 59, 0.5)
- *   模块胶囊底    rgba(255, 255, 255, 0.1)
- *   悬停          rgba(255, 255, 255, 0.3)
- *   文字          #ffffff
- *   工作区聚焦    #7aa2f7 / 文字 #1a1b26
- *   urgent        #f7768e
- *   充电/满       rgba(38, 166, 91, 0.6)
- *   低电量        rgba(245, 60, 60, 0.8)
- *   cpu/mem/net   rgba(46,204,113,0.3) / rgba(155,89,182,0.3) / rgba(41,128,185,0.3)
- *   音量/静音     rgba(241,196,15,0.3) / rgba(144,177,177,0.3)
- *   tray          rgba(255, 255, 255, 0.5)
- * 注：GTK3 的 CSS 不支持 -- 自定义属性，故用字面量
+ * waybar 样式（Tokyo Night 风格，深色）
+ * 结构（字号/圆角/间距）在基础区；配色为深色字面量。
+ * 注 1：GTK3 CSS 不支持 -- 自定义属性，颜色以字面量书写。
+ * 注 2：waybar 的 CSS 解析器不支持 @media，深/浅双主题需准备两套 style.css，
+ *       改主题时同步 ①本文件色板 ②config 里 clock 的 Pango 色值。
  */
 
 * {
@@ -22,46 +14,20 @@
     border-radius: 0;
 }
 
+/* ===== 结构（深/浅通用） ===== */
 window#waybar {
-    background-color: rgba(0, 0, 0, 0); /* 全透明，模块悬浮 */
+    background-color: transparent; /* 全透明，模块悬浮 */
     color: #ffffff;
     transition-property: background-color;
     transition-duration: .5s;
 }
 
-/* 整个左/中/右区块的容器 */
+/* 区块不再铺底，仅保留间距（悬浮胶囊风格） */
 .modules-left, .modules-center, .modules-right {
-    background: rgba(43, 48, 59, 0.5);
-    margin: 5px;
-    border-radius: 15px;
-    padding: 0 5px;
+    margin: 2px 0;
 }
 
-/* 工作区按钮美化 */
-#workspaces button {
-    padding: 0 8px;
-    background-color: transparent;
-    color: #ffffff;
-    border-radius: 12px;
-    margin: 3px 2px;
-    transition: background-color 0.3s, color 0.3s;
-}
-
-#workspaces button:hover {
-    background: rgba(255, 255, 255, 0.3);
-}
-
-#workspaces button.focused {
-    background-color: #7aa2f7;
-    color: #1a1b26;
-    font-weight: bold;
-}
-
-#workspaces button.urgent {
-    background-color: #f7768e;
-}
-
-/* 通用模块样式 - 胶囊化（含时钟，全部统一同一胶囊底） */
+/* 模块胶囊：统一尺寸与圆角 */
 #clock,
 #battery,
 #cpu,
@@ -76,30 +42,32 @@ window#waybar {
 #mode,
 #idle_inhibitor,
 #power-profiles-daemon {
-    padding: 0 12px;
+    padding: 0 10px;
     margin: 4px 3px;
     border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.1);
     transition: background-color 0.2s;
 }
 
-/* 时钟：加粗突出，背景与其它模块保持一致（不再单独用实心色） */
-#clock {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    padding: 0 10px;
-    margin: 4px 0;
-    font-weight: bold;
+/* 时钟：加粗突出 */
+#clock { font-weight: bold; }
+
+/* 工作区按钮 */
+#workspaces button {
+    padding: 0 8px;
+    background-color: transparent;
+    border-radius: 12px;
+    margin: 3px 2px;
+    transition: background-color 0.2s, color 0.2s;
 }
 
-/* 状态色 */
-#battery.charging, #battery.plugged {
-    background-color: rgba(38, 166, 91, 0.6);
+/* 电池装饰框（config 里 battery "decorated": true 时渲染外框，颜色随状态） */
+#battery.decorated {
+    border: 2px solid;
+    border-radius: 8px;
+    padding: 0 6px;
 }
 
 #battery.critical:not(.charging) {
-    background-color: rgba(245, 60, 60, 0.8);
     animation-name: blink;
     animation-duration: 0.5s;
     animation-timing-function: steps(12);
@@ -107,24 +75,37 @@ window#waybar {
     animation-direction: alternate;
 }
 
-#cpu { background-color: rgba(46, 204, 113, 0.3); }
-#memory { background-color: rgba(155, 89, 182, 0.3); }
-#network { background-color: rgba(41, 128, 185, 0.3); }
+@keyframes blink { to { opacity: 0.4; } }
 
-#pulseaudio {
-    background-color: rgba(241, 196, 15, 0.3);
-    color: #ffffff;
+/* ===== 深色（默认）配色 ===== */
+#clock, #battery, #cpu, #memory, #disk, #temperature, #backlight,
+#network, #pulseaudio, #wireplumber, #tray, #mode, #idle_inhibitor,
+#power-profiles-daemon {
+    background-color: rgba(255, 255, 255, 0.14);
 }
 
-#pulseaudio.muted {
-    background-color: rgba(144, 177, 177, 0.3);
+#workspaces button { color: #ffffff; }
+#workspaces button:hover { background: rgba(255, 255, 255, 0.25); }
+#workspaces button.focused { background-color: #7aa2f7; color: #1a1b26; font-weight: bold; }
+#workspaces button.urgent { background-color: #f7768e; }
+
+#battery.charging, #battery.plugged {
+    background-color: rgba(38, 166, 91, 0.35);
+    border-color: rgba(38, 166, 91, 0.8);
+}
+#battery.critical {
+    background-color: rgba(245, 60, 60, 0.5);
+    border-color: rgba(245, 60, 60, 0.9);
 }
 
-#tray {
-    background-color: rgba(255, 255, 255, 0.5);
-}
+#cpu { background-color: rgba(46, 204, 113, 0.25); }
+#memory { background-color: rgba(155, 89, 182, 0.25); }
+#network { background-color: rgba(41, 128, 185, 0.25); }
+#cpu.critical, #memory.critical { background-color: rgba(245, 60, 60, 0.45); }
 
-/* 悬停反馈 */
+#pulseaudio { background-color: rgba(241, 196, 15, 0.28); }
+#pulseaudio.muted { background-color: rgba(144, 177, 177, 0.3); }
+
 #clock:hover, #pulseaudio:hover, #network:hover {
     background-color: rgba(255, 255, 255, 0.3);
 }
