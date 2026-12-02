@@ -10,7 +10,7 @@ IM_PKGS   := fcitx5
 TOOL_PKGS := git
 AI_PKGS   := ai
 
-.PHONY: help guard stow unstow restow restow-fresh adopt check verify list pkglist backup deps clean purge hooks install all
+.PHONY: help guard stow unstow restow restow-fresh adopt check verify list pkglist backup deps clean purge hooks install all waybar-restart
 .PHONY: stow-gui stow-cli stow-im stow-tool stow-ai xdg-backup xdg-restore ai-init skills
 
 ## 默认: 安装所有
@@ -35,6 +35,7 @@ help:
 	@echo ""
 	@echo "维护:"
 	@echo "  guard      检查受保护根文件完整性 (.stow-local-ignore)"
+	@echo "  waybar-restart  重启 waybar (日志 ~/.local/state/waybar.log)"
 	@echo "  check      检查冲突文件"
 	@echo "  verify     验证符号链接完整性"
 	@echo "  list       列出所有可管理的包"
@@ -51,6 +52,20 @@ help:
 	@echo "  ai-init     初始化 AI 工具配置"
 	@echo "  skills      安装 AI skills"
 	@echo "  restow-fresh  强制重建为符号链接"
+
+## 重启 waybar (日志截断重写到 ~/.local/state/waybar.log)
+waybar-restart:
+	@pkill -x waybar; sleep 1; \
+	mkdir -p $(HOME)/.local/state; \
+	: > $(HOME)/.local/state/waybar.log; \
+	setsid nohup waybar -c $(HOME)/.config/waybar/config.jsonc -s $(HOME)/.config/waybar/style.css >> $(HOME)/.local/state/waybar.log 2>&1 & \
+	sleep 1; \
+	if pgrep -x waybar >/dev/null; then \
+		echo "[+] waybar 已重启"; \
+	else \
+		echo "[-] waybar 启动失败, 查看 ~/.local/state/waybar.log"; \
+		exit 1; \
+	fi
 
 ## 列出所有包
 list:
