@@ -2,7 +2,7 @@
 {
     "layer": "top", // 保持在顶层
     "position": "top", // 位置在顶部
-    "height": 32, // 稍微增加高度以适应圆角
+    "height": 36, // 稍微增加高度以适应圆角
     "spacing": 4, // 模块间的间距
 
     // 模块排布
@@ -148,7 +148,7 @@
     },
 
     "tray": {
-        "icon-size": 18,
+        "icon-size": 22,
         "spacing": 10
     },
 
