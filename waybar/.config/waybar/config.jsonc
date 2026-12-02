@@ -2,7 +2,7 @@
 {
     "layer": "top", // 保持在顶层
     "position": "top", // 位置在顶部
-    "height": 36, // 稍微增加高度以适应圆角
+    "height": 34, // 紧凑高度
     "spacing": 4, // 模块间的间距
 
     // 模块排布
@@ -33,9 +33,9 @@
         "all-outputs": true,
         "format": "{name}",
         "format-icons": {
-            "urgent": "",
-            "focused": "",
-            "default": ""
+            "urgent": "󰝤",
+            "focused": "󰝥",
+            "default": "󰝦"
         }
     },
 
@@ -46,23 +46,23 @@
     "sway/scratchpad": {
         "format": "{icon} {count}",
         "show-empty": false,
-        "format-icons": ["", ""],
+        "format-icons": ["", "󰀼"],
         "tooltip": true,
         "tooltip-format": "{app}: {title}"
     },
 
     // --- 中间模块：窗口标题美化 ---
     "sway/window": {
-        "format": " <span color='#ffffff'>|</span>  {title}", 
-        "max-length": 45,
+        "format": " |  {title}",
+        "max-length": 28,
         "separate-outputs": true,
         "rewrite": {
             "": "Desktop", // 桌面空白处显示的文字
-            "(.*) — Mozilla Firefox": "   $1",
-            "(.*) - Kitty": "  $1",
-            "(.*) - nvim": "  $1",
-            "(.*) - Visual Studio Code": "   $1",
-            "(.*) - fish": "  $1"
+            "(.*) \u2014 Mozilla Firefox": "󰈹  $1",
+            "(.*) - Kitty": "󰆍  $1",
+            "(.*) - nvim": "󰅩  $1",
+            "(.*) - Visual Studio Code": "󰅨  $1",
+            "(.*) - fish": "󰌌  $1"
         }
     },
 
@@ -70,66 +70,70 @@
     "pulseaudio": {
         "scroll-step": 5,
         "format": "{icon} {volume}%",
-        "format-bluetooth": "{icon} {volume}%",
-        "format-muted": " Muted",
+        "format-bluetooth": "{icon} {volume}%",
+        "format-muted": "󰝟 Muted",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
+            "headphone": "󰋋",
+            "hands-free": "󰋎",
+            "headset": "󰋎",
+            "phone": "󰂯",
+            "portable": "󰂯",
+            "car": "󰋎",
+            "default": ["󰖁", "󰕿", "󰕾"]
         },
         "on-click": "pavucontrol"
     },
 
     "network": {
-        "format-wifi": " {signalStrength}%",
-        "format-ethernet": "  ",
+        "format-wifi": "󰖩 {signalStrength}%",
+        "format-ethernet": "󱇢  ",
         "tooltip-format": "{essid} - {ipaddr}",
-        "format-disconnected": "⚠",
+        "format-disconnected": "\u26A0",
         "on-click": "nm-connection-editor"
     },
 
     "cpu": {
         "interval": 5,
-        "format": " {usage}%",
+        "critical-threshold": 80,
+        "format": "󰘚 {usage}%",
         "tooltip": true
     },
 
     "memory": {
         "interval": 10,
-        "format": " {used:0.1f}G",
+        "critical-threshold": 90,
+        "format": "󰍛 {used:0.1f}G",
         "tooltip-format": "已用: {percentage}%\n总量: {total:0.1f}GB"
     },
 
     "temperature": {
         "critical-threshold": 80,
-        "format": "{icon} {temperatureC}°C",
-        "format-icons": ["", "", ""]
+        "format": "{icon} {temperatureC}\u00B0C",
+        "format-icons": ["󰔏", "󰔏", "󰔏"]
     },
 
     "backlight": {
         "format": "{icon} {percent}%",
-        "format-icons": ["", "", "", "", "", "", "", "", ""]
+        "format-icons": ["󰌵","󰌵","󰌵","󰌵","󰌵","󰌵","󰌵","󰌵","󰌵"]
     },
 
     "battery": {
+        "decorated": true,
         "states": {
             "warning": 30,
             "critical": 15
         },
         "format": "{icon} {capacity}%",
-        "format-charging": "   {capacity}%",
-        "format-plugged": " {capacity}%",
-        "format-icons": ["", "", "", "", ""]
+        "format-decorated": "{icon} {capacity}%",
+        "format-charging": "󰂅 {capacity}%",
+        "format-plugged": "󰂄 {capacity}%",
+        "format-icons": ["󰁻", "󰁽", "󰁿", "󰂁", "󰂂"]
     },
 
     "clock": {
         "interval": 1,
-        "format": " {:%Y-%m-%d %H:%M:%S}",
-        "format-alt": " {:%H:%M:%S}",
+        "format": "󰥔 {:%Y-%m-%d %H:%M:%S}",
+        "format-alt": "󰥔 {:<span color='#7aa2f7'>%H:%M</span><span color='#565f89'>:%S</span>  <span size='small' color='#9aa5ce'>%m-%d</span>}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
             "mode"          : "year",
@@ -147,12 +151,12 @@
     },
 
     "tray": {
-        "icon-size": 22,
+        "icon-size": 18,
         "spacing": 10
     },
 
     "custom/power": {
-        "format" : "⏻ ",
+        "format" : "󰐥 ",
         "tooltip": false,
         "on-click": "wlogout" // 建议配合 wlogout 使用，或者改为您的关机脚本
     }
