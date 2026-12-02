@@ -80,7 +80,8 @@ exec gnome-keyring-daemon --start --components=secrets
 exec nm-applet --indicator
 
 # UI 增强
-exec_always sh -c "killall -q kded6; pkill waybar; pkill swaybar; sleep 1; waybar"
+# waybar 日志统一落到 ~/.local/state/waybar.log (每次启动截断，避免无限增长)
+exec_always sh -c "killall -q kded6; pkill waybar; sleep 1; mkdir -p $HOME/.local/state; : > $HOME/.local/state/waybar.log; exec waybar >> $HOME/.local/state/waybar.log 2>&1"
 
 exec mako # 通知守护进程
 
