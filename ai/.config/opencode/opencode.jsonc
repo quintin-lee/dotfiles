@@ -16,7 +16,7 @@
       "command": ["codegraph", "serve", "--mcp"],
       "enabled": true,
     },
-  
+
     "openviking": {
       "type": "local",
       // 本机代理路径, 其他机器需按实际路径调整或注释掉此 mcp
