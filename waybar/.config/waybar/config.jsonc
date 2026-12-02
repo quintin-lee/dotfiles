@@ -13,8 +13,7 @@
         "sway/window"
     ],
     "modules-center": [
-        "clock",
-        "battery"
+        "clock"
     ],
     "modules-right": [
         "custom/media",
@@ -24,6 +23,7 @@
         "memory",
         "temperature",
         "backlight",
+        "battery",
         "tray",
         "custom/power"
     ],
