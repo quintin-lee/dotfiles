@@ -20,7 +20,7 @@
 
 # 默认分支名
 [init]
-    defaultBranch = main
+    defaultBranch = master
 
 # pull 默认 rebase，避免合并提交
 [pull]
@@ -148,4 +148,4 @@
     clean = git-lfs clean -- %f
     smudge = git-lfs smudge -- %f
     process = git-lfs filter-process
-    required = false
+    required = true
