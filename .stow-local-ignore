@@ -1,0 +1,6 @@
+# 仓库根文件保护（与 .gitignore 同级，make guard 读取）
+# 每行一个正则，匹配 basename；命中的根文件视为“本机管理”，
+# stow 流程不覆盖/不删除，make guard 会与 git HEAD 比对并告警。
+# 目的：防止 Makefile 等根文件被编辑器/agent 误改（如被写成 "hi"）后
+#       在后续 stow/restow 中静默丢失。
+^Makefile$

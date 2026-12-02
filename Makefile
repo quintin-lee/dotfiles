@@ -10,7 +10,7 @@ IM_PKGS   := fcitx5
 TOOL_PKGS := git
 AI_PKGS   := ai
 
-.PHONY: help stow unstow restow restow-fresh adopt check verify list pkglist backup deps clean purge hooks install all
+.PHONY: help guard stow unstow restow restow-fresh adopt check verify list pkglist backup deps clean purge hooks install all
 .PHONY: stow-gui stow-cli stow-im stow-tool stow-ai xdg-backup xdg-restore ai-init skills
 
 ## 默认: 安装所有
@@ -34,6 +34,7 @@ help:
 	@echo "  stow-ai    部署 AI 工具 $(AI_PKGS)"
 	@echo ""
 	@echo "维护:"
+	@echo "  guard      检查受保护根文件完整性 (.stow-local-ignore)"
 	@echo "  check      检查冲突文件"
 	@echo "  verify     验证符号链接完整性"
 	@echo "  list       列出所有可管理的包"
@@ -144,8 +145,34 @@ adopt:
 	done
 	@echo "[+] 完成，使用 git diff 检查差异"
 
+## 检查受 .stow-local-ignore 保护的根文件完整性 (防止被误改/覆盖后静默丢失)
+guard:
+	@bad=0; \
+	for f in $(STOW_DIR)/* $(STOW_DIR)/.[!.]*; do \
+		[ -f "$$f" ] || continue; \
+		b=$$(basename "$$f"); \
+		[ "$$b" = ".stow-local-ignore" ] && continue; \
+		[ -f "$(STOW_DIR)/.stow-local-ignore" ] || continue; \
+		hit=0; \
+		while IFS= read -r pat; do \
+			[ -n "$$pat" ] || continue; \
+			[[ "$$b" =~ $$pat ]] && { hit=1; break; }; \
+		done < "$(STOW_DIR)/.stow-local-ignore"; \
+		[ "$$hit" -eq 1 ] || continue; \
+		echo "  受保护: $$b"; \
+		if git -C "$(STOW_DIR)" diff --quiet -- "$$b"; then \
+			echo "    [ok] 与 git HEAD 一致"; \
+		else \
+			echo "    [!] 与 git HEAD 不一致 (可能被误改/覆盖)"; \
+			echo "        恢复: git -C $(STOW_DIR) restore $$b"; \
+			bad=1; \
+		fi; \
+	done; \
+	[ "$$bad" -eq 0 ] && echo "[+] 受保护根文件完好"; \
+	exit $$bad
+
 ## 检查冲突
-check:
+check: guard
 	@for p in $(PACKAGES); do \
 		stow --dotfiles -n -v -d $(STOW_DIR) -t $(TARGET) -S $$p 2>&1; \
 	done
