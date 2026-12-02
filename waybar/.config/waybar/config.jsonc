@@ -16,7 +16,6 @@
         "clock"
     ],
     "modules-right": [
-        "custom/media",
         "network",
         "pulseaudio",
         "cpu",
@@ -156,17 +155,5 @@
         "format" : "⏻ ",
         "tooltip": false,
         "on-click": "wlogout" // 建议配合 wlogout 使用，或者改为您的关机脚本
-    },
-
-    "custom/media": {
-        "format": "{icon} {text}",
-        "return-type": "json",
-        "max-length": 30,
-        "format-icons": {
-            "spotify": "",
-            "default": "  "
-        },
-        "escape": true,
-        "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null"
     }
 }
